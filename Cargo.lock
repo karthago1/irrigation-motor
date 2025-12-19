@@ -744,35 +744,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "esp32-app"
-version = "0.1.0"
-dependencies = [
- "anyhow",
- "critical-section",
- "embassy-executor",
- "embassy-net",
- "embassy-sync 0.7.2",
- "embassy-time 0.4.0",
- "embedded-io",
- "embedded-io-async",
- "embedded-storage",
- "esp-alloc",
- "esp-backtrace",
- "esp-bootloader-esp-idf",
- "esp-hal",
- "esp-hal-embassy",
- "esp-println",
- "esp-storage",
- "esp-wifi",
- "log",
- "serde",
- "serde_json",
- "smoltcp",
- "static_cell",
- "thiserror",
-]
-
-[[package]]
 name = "esp32c2"
 version = "0.27.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -965,6 +936,36 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn",
+]
+
+[[package]]
+name = "irrigation-motor"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "critical-section",
+ "embassy-executor",
+ "embassy-net",
+ "embassy-sync 0.7.2",
+ "embassy-time 0.4.0",
+ "embedded-io",
+ "embedded-io-async",
+ "embedded-storage",
+ "esp-alloc",
+ "esp-backtrace",
+ "esp-bootloader-esp-idf",
+ "esp-hal",
+ "esp-hal-embassy",
+ "esp-println",
+ "esp-storage",
+ "esp-wifi",
+ "heapless",
+ "log",
+ "serde",
+ "serde_json",
+ "smoltcp",
+ "static_cell",
+ "thiserror",
 ]
 
 [[package]]

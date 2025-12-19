@@ -8,10 +8,9 @@
 
 use alloc::string::ToString;
 use embassy_executor::Spawner;
+use embassy_net::DhcpConfig;
 use embassy_net::{tcp::TcpSocket, StackResources};
 use embassy_time::{Duration, Timer};
-use esp32_app::motor::Motor;
-use esp32_app::{communication_task, rt_task};
 use esp_backtrace as _;
 use esp_hal::gpio::{Level, Output};
 use esp_hal::timer::systimer::SystemTimer;
@@ -24,6 +23,8 @@ use esp_wifi::{
     },
     EspWifiController,
 };
+use irrigation_motor::motor::Motor;
+use irrigation_motor::{communication_task, rt_task};
 use log::info;
 use static_cell::StaticCell;
 
@@ -69,9 +70,15 @@ async fn main(spawner: Spawner) {
     // Init network stack
     static RESOURCES: StaticCell<StackResources<3>> = StaticCell::new();
 
+    let hostname = heapless::String::<32>::try_from("irrigation").unwrap();
+
+    let mut dhcp = DhcpConfig::default();
+    dhcp.hostname = Some(hostname);
+
     let (stack, runner) = embassy_net::new(
         interface.sta,
-        embassy_net::Config::dhcpv4(Default::default()),
+        // embassy_net::Config::dhcpv4(Default::default()),
+        embassy_net::Config::dhcpv4(dhcp),
         RESOURCES.init(StackResources::new()),
         seed,
     );
